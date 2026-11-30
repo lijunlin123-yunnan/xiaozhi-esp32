@@ -237,3 +237,5 @@ public:
 };
 
 DECLARE_BOARD(TarsBoard);
+
+// EOF - TARS board (v1 single-screen build)
