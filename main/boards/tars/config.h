@@ -1,15 +1,16 @@
-# TARS 板型配置文件（小智固件自定义板型）
-#
-# 参考板型：main/boards/bread-compact-wifi-lcd/config.h（ST7735 128×160 + I2S 单工音频）
-# 适配硬件：TARS 具身机器人（ESP32-S3-WROOM-1-N16R8 + 4×MG90S + 2×ST7735 + INMP441 + MAX98357A）
-#
-# ⚠️ 引脚说明（重要）：
-#   1. 舵机占用 GPIO38-41（TARS 原版接线），屏幕引脚已避开这 4 个
-#   2. 音频用单工 I2S（AUDIO_I2S_METHOD_SIMPLEX），麦克风/功放各一组引脚，与 TARS 硬件一致
-#   3. 屏幕 DC/RST/BL 引脚为"参考值"，实际以您的 TARS PCB 原理图为准（拿到板子后核对）
-#   4. 双屏：小智默认单屏。第一版先点亮主屏（DISPLAY_CS_PIN），第二块屏（DISPLAY_CS_PIN_2）注释保留，后续二次开发
-#
-# 引脚来源：TARS README 接线速查 + 面包板参考板型
+/*
+ * TARS 板型配置文件（小智固件自定义板型）
+ * 参考板型：main/boards/bread-compact-wifi-lcd/config.h（ST7735 128×160 + I2S 单工音频）
+ * 适配硬件：TARS 具身机器人（ESP32-S3-WROOM-1-N16R8 + 4×MG90S + 2×ST7735 + INMP441 + MAX98357A）
+ *
+ * 引脚说明（重要）：
+ *   1. 舵机占用 GPIO38-41（TARS 原版接线），屏幕引脚已避开这 4 个
+ *   2. 音频用单工 I2S（AUDIO_I2S_METHOD_SIMPLEX），麦克风/功放各一组引脚，与 TARS 硬件一致
+ *   3. 屏幕 DC/RST/BL 引脚为"参考值"，实际以 TARS PCB 原理图为准（拿到板子后核对）
+ *   4. 双屏：小智默认单屏。第一版先点亮主屏（DISPLAY_CS_PIN），第二块屏保留注释，后续二次开发
+ *
+ * 引脚来源：TARS README 接线速查 + 面包板参考板型
+ */
 
 #ifndef _BOARD_CONFIG_H_
 #define _BOARD_CONFIG_H_
