@@ -182,9 +182,6 @@ choice BOARD_TYPE
         bool "Bread Compact Wi-Fi + LCD + Camera (面包板)"
         depends on IDF_TARGET_ESP32S3
 
-    config BOARD_TYPE_TARS
-        bool "TARS Robot (星际穿越 TARS 机器人)"
-        depends on IDF_TARGET_ESP32S3
     config BOARD_TYPE_CHD_ESP32S3_BOX
         bool "CHD ESP32-S3-BOX (虫洞)"
         depends on IDF_TARGET_ESP32S3
@@ -478,6 +475,9 @@ choice BOARD_TYPE
         depends on IDF_TARGET_ESP32C3
     config BOARD_TYPE_TAIJI_PI_S3
         bool "Taiji Pi ESP32-S3 (太极小派)"
+        depends on IDF_TARGET_ESP32S3
+    config BOARD_TYPE_TARS
+        bool "TARS Robot (星际穿越 TARS 机器人)"
         depends on IDF_TARGET_ESP32S3
     config BOARD_TYPE_WAVESHARE_ESP32_C5_TOUCH_LCD_1_69
         bool "Waveshare ESP32-C5-Touch-LCD-1.69"
