@@ -3,12 +3,6 @@ name: Build Boards
 on:
   # Manual runs exercise the full matrix, including CI-specific options.
   workflow_dispatch:
-    inputs:
-      board:
-        description: 'Optional: build only this board (e.g. tars). Leave empty for full matrix.'
-        required: false
-        type: string
-        default: ''
   push:
     branches:
       - main
@@ -46,21 +40,7 @@ jobs:
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           CHANGED_FILE="$RUNNER_TEMP/changed-files.txt"
-          if [[ -n "${{ inputs.board }}" ]]; then
-            # Single-board build: filter variants to the requested board.
-            python - <<'PYEOF'
-import json
-import sys
-sys.path.insert(0, "scripts")
-import build
-requested = "${{ inputs.board }}"
-all_variants = build._collect_variants(idf_version=(6, 1, 0))
-selected = [v for v in all_variants if v["board"] == requested]
-if not selected:
-    raise SystemExit(f"Board '{requested}' not found in variant list")
-json.dump(selected, sys.stdout)
-PYEOF
-          elif [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
             git ls-files > "$CHANGED_FILE"
           elif [[ "$EVENT_NAME" == "pull_request" ]]; then
             # Checkout is the synthetic merge commit. Compare the PR branch
